@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Numbers</title>
+  <link rel="stylesheet" href="style.css" id="theme-style">
+</head>
+<body>
+  <div class="container">
+    <div class="left">
+      <button class="theme-toggle" onclick="toggleTheme()"></button>
+      <button class="jabka"></button>
+    </div>
+    
+    <div class="middle">
+      <form action="check.php" method="post">
+        <fieldset>
+          <legend><center>Личная информация</center></legend>
+          <div class="inp">
+            <br><label>Имя* </label>
+            <input type="text" name="name" pattern="[А-Я][а-я]{1,}" maxlength="22" placeholder="Введите имя" required>
+          </div> <br>
+          
+          <div class="inp">
+            <label>Фамилия* </label>
+            <input type="text" name="surname" pattern="[А-Я][а-я]{1,}" maxlength="22" placeholder="Введите фамилию" required>
+          </div> <br>
+          
+          <div class="inp">
+            <label>Отчество </label>
+            <input type="text" name="patronymic" pattern="[А-Я][а-я]{1,}" maxlength="22" placeholder="Введите отчество">
+          </div> <br>
+          
+          <div class="inp">
+            <label>Дата рождения* </label>
+            <input type="date" name="bdate" required>
+          </div><br>
+          
+          <div class="inp">
+            Пол*
+            <p><input type="radio" class="rad" name="gender" value="m" required>Мужской</p>
+            <p><input type="radio" class="rad" name="gender" value="f">Женский</p>
+            <p><input type="radio" class="rad" name="gender" value="n">Не указывать</p>
+          </div>
+        </fieldset>
+        
+        <fieldset>
+          <legend><center>Местоположение</center></legend>
+          <div class="inp">
+            <br><label>Место рождения* </label>
+            <input type="text" list="cities" name="birthplace" required>
+          </div><br>
+          
+          <datalist id="cities">
+                   <option value="Архангельск"></option>
+                   <option value="Байкальск"></option>
+                   <option value="Балашов"></option>
+                   <option value="Белгород"></option>
+                   <option value="Владивосток"></option>
+                   <option value="Волгоград"></option>
+                   <option value="Екатеринбург"></option>
+                   <option value="Ижевск"></option>
+                   <option value="Иркутск"></option>
+                   <option value="Калининград"></option>
+                   <option value="Красноярск"></option>
+                   <option value="Краснодар"></option>
+                   <option value="Новгород Великий"></option>
+                   <option value="Новосибирск"></option>
+                   <option value="Омск"></option>
+                   <option value="Пермь"></option>
+                   <option value="Ростов-на-Дону"></option>
+                   <option value="Саратов"></option>
+                   <option value="Томск"></option>
+                   <option value="Уфа"></option>
+                   <option value="Челябинск"></option>
+                   <option value="Ярославль"></option>
+          </datalist>
+          
+          <div class="inp">
+            <label>Индекс* </label>
+            <input type="text" name="index" pattern="[0-9]{6}" maxlength="6" placeholder="400004" required>
+          </div> <br>
+          
+          <div class="inp">
+            <label>Домашний адрес* </label>
+            <input type="text" name="address" required>
+          </div><br>
+          
+          <div class="inp">
+            <label>Номер телефона* </label>
+            <input type="tel" name="phone" pattern="[0-9]{11}" placeholder="89033836657" maxlength="11" required>
+          </div><br>
+          
+          <div class="inp">
+            <label>Почтовый ящик </label>
+            <input type="email" class="email" name="email">
+          </div><br>
+        </fieldset>
+        
+        <fieldset>
+          <legend><center>Общая информация</center></legend>
+          <div class="inp">
+            <br>Укажите на недостатки нашего обслуживания
+            <p><input type="checkbox" class="rad" name="complaints" value="1"> Доставка не пришла</p>
+            <p><input type="checkbox" class="rad" name="complaints" value="2"> Товар был доставлен слишком поздно</p>
+            <p><input type="checkbox" class="rad" name="complaints" value="3"> Продукт был доставлен в некачественном виде</p>
+            <p><input type="checkbox" class="rad" name="complaints" value="4"> Бестактное отношение сотрудников</p>
+            <p><input type="checkbox" class="rad" name="complaints" value="5"> Сотрудник потребовал оплату выше договорной</p>
+            <p><input type="checkbox" class="rad" name="complaints" value="6"> Товар был поврежден</p>
+            <br>
+            
+            <div class="inp">
+              Как бы вы оценили нашу компанию с учетом обслуживания?
+              <p><input type="radio" class="rad" name="rating" value="1" required>1</p>
+              <p><input type="radio" class="rad" name="rating" value="2">2</p>
+              <p><input type="radio" class="rad" name="rating" value="3">3</p>
+              <p><input type="radio" class="rad" name="rating" value="4">4</p>
+              <p><input type="radio" class="rad" name="rating" value="5">5</p>
+            </div>
+          </div>
+        </fieldset>
+        
+        <br>
+        <div class="inp">
+          <input type="checkbox" class="rad" required>
+          <label> Я согласен на обработку и хранение персональных данных, согласно условиям*</label>
+        </div><br>
+        
+        <div class="inp">
+          <input type="checkbox" class="rad" name="subscription">
+          <label> Хочу подписаться на почтовую рассылку</label>
+        </div><br>
+        
+        <div class="inp">
+          <input type="submit" class="submit-btn" value="Отправить">
+        </div><br>
+      </form>
+    </div>
+  </div>
+  
+  <script type="text/javascript" src="lab.js"></script>
+</body>
+</html>

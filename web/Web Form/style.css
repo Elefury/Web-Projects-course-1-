@@ -1,0 +1,151 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  background-color: #ffffff;
+  transition: all 0.4s ease;
+  min-height: 100vh;
+}
+
+.container {
+  display: flex;
+  min-height: 100vh;
+}
+
+.left {
+  background-color: #FFFFFF;
+  width: 15vw;
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  padding: 20px 0;
+  position: fixed;
+  left: 0;
+  top: 0;
+  z-index: 1000;
+}
+
+.middle {
+  flex: 1;
+  background-color: rgba(119, 152, 173, 0.479);
+  margin-left: 15vw;
+  padding: 20px;
+  min-height: 100vh;
+  transition: all 0.4s ease;
+  width: calc(100% - 15vw);
+}
+
+.theme-toggle {
+  background-image: url(images/sun-412.gif);
+  background-position: center;
+  background-size: auto;
+  width: 72px;
+  height: 72px;
+  border-radius: 36px;
+  border: 5px solid rgba(255, 255, 255, 0);
+  cursor: pointer;
+  transition: all 0.4 ease;
+}
+
+.jabka {
+  margin-top: 300px;
+  width: 200px;
+  height: 172px;
+  background-image: url(images/jabka.gif);
+  background-size: cover;
+  border: none;
+  border-radius: 50px;
+  cursor: pointer;
+  transition: all 0.4s ease;
+}
+
+form {
+  max-width: 100%;
+}
+
+fieldset {
+  border: 2px solid #ccc;
+  border-radius: 8px;
+  padding: 20px;
+  margin-bottom: 20px;
+  background-color: white;
+}
+
+legend {
+  font-weight: bold;
+  padding: 0 10px;
+}
+
+.inp {
+  margin-bottom: 15px;
+}
+
+.inp label {
+  display: inline-block;
+  width: 200px;
+  font-weight: bold;
+}
+
+.inp input[type="text"],
+.inp input[type="date"],
+.inp input[type="tel"],
+.inp input[type="email"] {
+  width: 300px;
+  padding: 8px;
+  border: 1px solid #ddd;
+  border-radius: 4px;
+}
+
+.rad {
+  margin-right: 10px;
+}
+
+.submit-btn {
+  background-color: #4CAF50;
+  color: white;
+  padding: 12px 30px;
+  border: none;
+  border-radius: 4px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.submit-btn:hover {
+  background-color: #45a049;
+}
+
+@media (max-width: 768px) {
+  .left {
+    width: 80px;
+  }
+  
+  .middle {
+    margin-left: 80px;
+    width: calc(100% - 80px);
+    padding: 10px;
+  }
+  
+  .inp label {
+    width: 100%;
+    margin-bottom: 5px;
+  }
+  
+  .inp input[type="text"],
+  .inp input[type="date"],
+  .inp input[type="tel"],
+  .inp input[type="email"] {
+    width: 100%;
+  }
+  
+  .jabka {
+    width: 150px;
+    height: 129px;
+    margin-top: 200px;
+  }
+}
